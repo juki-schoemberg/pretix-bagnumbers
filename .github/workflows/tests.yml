@@ -38,5 +38,9 @@ jobs:
         run: pip install pytest pytest-django -e .
       - name: Compile translations
         run: cd pretix_bagnumbers && django-admin compilemessages
+      - name: Check for missing migrations
+        run: python -m pretix makemigrations pretix_bagnumbers --check --dry-run
+        env:
+          DJANGO_SETTINGS_MODULE: pretix.testutils.settings
       - name: Run tests
         run: pytest
