@@ -100,6 +100,11 @@ be handed out cleanly on site.
   field of the OrderPosition API (`orderposition_api_details` signal).
 - **Event cloning**: ranges and assignments are copied along, numbers are
   not.
+- **pretix-reportgenerator** (optional): if `pretix-custom-reports` is
+  installed, the group "Bag numbers" appears in its field library. Per
+  position: bag number and number range. Per order: lowest bag number, its
+  number range and the number of bag numbers. All fields can be filtered and
+  sorted. The plugin must be active for the event.
 
 Tested against pretix 2026.9.0. Signal names have been checked against the
 pretix source of that version
