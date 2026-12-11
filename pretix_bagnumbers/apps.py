@@ -22,3 +22,11 @@ class PluginApp(AppConfig):
     def ready(self):
         from . import signals  # noqa
         from . import logentrytypes  # noqa
+
+        # Optional integration with pretix-reportgenerator (soft dependency).
+        try:
+            import pretix_custom_reports  # noqa: F401
+        except ImportError:
+            pass
+        else:
+            from . import reports  # noqa: F401

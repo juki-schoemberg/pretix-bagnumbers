@@ -44,3 +44,29 @@ jobs:
           DJANGO_SETTINGS_MODULE: pretix.testutils.settings
       - name: Run tests
         run: pytest
+
+  reports:
+    # Optional integration with pretix-reportgenerator (soft dependency). It may
+    # pin another pretix version, so pretix' plugin compatibility check is
+    # disabled here and the job may fail without blocking the PR.
+    name: pytest (with pretix-reportgenerator)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      PRETIX_IGNORE_CONFLICTS: "True"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y gettext
+      - name: Install pretix, plugin and test dependencies
+        run: pip install pretix pytest pytest-django -e .
+      - name: Install pretix-reportgenerator
+        run: pip install --no-deps "pretix-custom-reports @ git+https://github.com/juki-schoemberg/pretix-reportgenerator.git"
+      - name: Compile translations
+        run: cd pretix_bagnumbers && django-admin compilemessages
+      - name: Run report tests
+        run: pytest tests/test_reports.py -rs
